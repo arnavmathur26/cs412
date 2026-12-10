@@ -3,6 +3,26 @@ from django.urls import reverse
 
 # Create your models here.
 
+UNIT_CHOICES = [
+    ('', '— no unit —'),
+    ('g', 'g'),
+    ('kg', 'kg'),
+    ('oz', 'oz'),
+    ('lbs', 'lbs'),
+    ('ml', 'ml'),
+    ('l', 'l'),
+    ('tsp', 'tsp'),
+    ('tbsp', 'tbsp'),
+    ('cups', 'cups'),
+    ('pint', 'pint'),
+    ('quart', 'quart'),
+    ('can', 'can'),
+    ('cloves', 'cloves'),
+    ('slices', 'slices'),
+    ('pinch', 'pinch'),
+    ('count', 'count'),
+]
+
 
 class User(models.Model):
     '''Encapsulate the idea of an account holder in the pantry/recipe app.'''
@@ -42,7 +62,7 @@ class Ingredient(models.Model):
     name = models.TextField(blank=False)
     category = models.TextField(blank=True, default='')
     is_staple = models.BooleanField(default=False)
-    default_unit = models.TextField(blank=True, default='')
+    default_unit = models.TextField(blank=True, default='', choices=UNIT_CHOICES)
 
     def __str__(self):
         return self.name
@@ -57,7 +77,7 @@ class PantryItem(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     ingredient = models.ForeignKey(Ingredient, on_delete=models.CASCADE)
     quantity = models.FloatField(default=0)
-    unit = models.TextField(blank=True, default='')
+    unit = models.TextField(blank=True, default='', choices=UNIT_CHOICES)
     expiration_date = models.DateField(blank=True, null=True)
     date_added = models.DateField(auto_now_add=True)
 
@@ -107,7 +127,7 @@ class RecipeIngredient(models.Model):
     recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE)
     ingredient = models.ForeignKey(Ingredient, on_delete=models.CASCADE)
     quantity = models.FloatField(default=0)
-    unit = models.TextField(blank=True, default='')
+    unit = models.TextField(blank=True, default='', choices=UNIT_CHOICES)
     is_optional = models.BooleanField(default=False)
 
     def __str__(self):

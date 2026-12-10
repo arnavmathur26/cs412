@@ -1,6 +1,6 @@
 from django import forms
 from django.db.models import Q
-from .models import User, Recipe, Ingredient, PantryItem, RecipeIngredient, Rating, MealPlanEntry
+from .models import User, Recipe, Ingredient, PantryItem, RecipeIngredient, Rating, MealPlanEntry, UNIT_CHOICES
 
 
 class LoginForm(forms.Form):
@@ -108,7 +108,7 @@ class AddPantryItemForm(forms.Form):
     new_ingredient_name = forms.CharField(required=False, label='...or name a new one',
                                            help_text="Used only if no ingredient is picked above.")
     quantity = forms.FloatField(min_value=0)
-    unit = forms.CharField(required=False)
+    unit = forms.ChoiceField(choices=UNIT_CHOICES, required=False)
     expiration_date = forms.DateField(required=False, widget=forms.DateInput(attrs={'type': 'date'}))
 
     def clean(self):

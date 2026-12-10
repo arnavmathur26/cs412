@@ -7,7 +7,7 @@
 {% block content %}
 <h2>{% if object %}Edit Recipe{% else %}New Recipe{% endif %}</h2>
 
-<form method="post" class="model-form">
+<form method="post" class="model-form recipe-form">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit" class="btn">{% if object %}Save Changes{% else %}Next: Quantities{% endif %}</button>

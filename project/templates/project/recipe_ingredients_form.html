@@ -30,7 +30,13 @@
                 <input type="number" step="any" name="quantity_{{ row.ingredient.pk }}" value="{{ row.quantity }}">
                 {% if row.error %}<br><span class="field-error">{{ row.error }}</span>{% endif %}
             </td>
-            <td><input type="text" name="unit_{{ row.ingredient.pk }}" value="{{ row.unit }}"></td>
+            <td>
+                <select name="unit_{{ row.ingredient.pk }}">
+                    {% for value, label in unit_choices %}
+                    <option value="{{ value }}" {% if value == row.unit %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </td>
             <td><input type="checkbox" name="optional_{{ row.ingredient.pk }}" {% if row.is_optional %}checked{% endif %}></td>
         </tr>
         {% empty %}

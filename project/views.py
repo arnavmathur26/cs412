@@ -6,7 +6,7 @@ from django.urls import reverse, reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
 from .auth import get_current_user, login_user, logout_user, login_required, LoginRequiredMixin
-from .models import User, Ingredient, PantryItem, Recipe, RecipeIngredient, Rating, MealPlanEntry
+from .models import User, Ingredient, PantryItem, Recipe, RecipeIngredient, Rating, MealPlanEntry, UNIT_CHOICES
 from .forms import (UserForm, ProfileForm, RecipeForm, RecipeCreateForm, IngredientForm, PantryItemForm,
                      RecipeIngredientForm, RatingForm, MealPlanEntryForm, AddPantryItemForm, AddRatingForm,
                      LoginForm)
@@ -86,7 +86,8 @@ def create_recipe(request):
                         unit=row['unit'], is_optional=row['is_optional'])
             return redirect(recipe.get_absolute_url())
 
-        return render(request, 'project/recipe_ingredients_form.html', {'form': form, 'rows': rows})
+        return render(request, 'project/recipe_ingredients_form.html',
+                      {'form': form, 'rows': rows, 'unit_choices': UNIT_CHOICES})
 
     if request.method == 'POST':
         form = RecipeCreateForm(request.POST)
@@ -100,7 +101,8 @@ def create_recipe(request):
                 return redirect(recipe.get_absolute_url())
             rows = [{'ingredient': ingredient, 'quantity': '', 'unit': ingredient.default_unit,
                      'is_optional': False, 'error': None} for ingredient in selected]
-            return render(request, 'project/recipe_ingredients_form.html', {'form': form, 'rows': rows})
+            return render(request, 'project/recipe_ingredients_form.html',
+                          {'form': form, 'rows': rows, 'unit_choices': UNIT_CHOICES})
     else:
         form = RecipeCreateForm()
 
@@ -119,19 +121,24 @@ class RecipeUpdateView(LoginRequiredMixin, UpdateView):
 
 
 class RecipeDeleteView(LoginRequiredMixin, DeleteView):
-    '''Delete a Recipe owned by the current User.'''
+    '''Delete a Recipe: one owned by the current User, or a shared built-in one.
+    Deleting a built-in Recipe removes it for every User, not just this one.'''
 
     model = Recipe
     template_name = 'project/confirm_delete.html'
     success_url = reverse_lazy('show_all_recipes')
 
     def get_queryset(self):
-        return Recipe.objects.filter(owner=get_current_user(self.request))
+        current_user = get_current_user(self.request)
+        return Recipe.objects.filter(Q(owner=current_user) | Q(owner__isnull=True))
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['cancel_url'] = self.object.get_absolute_url()
-        context['object_label'] = f'the recipe "{self.object.title}"'
+        if self.object.owner:
+            context['object_label'] = f'the recipe "{self.object.title}"'
+        else:
+            context['object_label'] = f'"{self.object.title}" — built-in, shared by everyone'
         return context
 
 
@@ -469,11 +476,13 @@ def pantry_list(request):
 
 @login_required
 def add_rating(request, recipe_pk):
-    '''Rate one of the current User's own Recipes. If they already rated this
-    Recipe, their existing Rating is updated instead of creating a second one.'''
+    '''Rate any Recipe the current User can see (their own, or a built-in one).
+    If they already rated this Recipe, their existing Rating is updated instead
+    of creating a second one.'''
 
     current_user = get_current_user(request)
-    recipe = get_object_or_404(Recipe, pk=recipe_pk, owner=current_user)
+    recipe = get_object_or_404(Recipe.objects.filter(Q(owner=current_user) | Q(owner__isnull=True)),
+                                pk=recipe_pk)
 
     if request.method == 'POST':
         form = AddRatingForm(request.POST)
