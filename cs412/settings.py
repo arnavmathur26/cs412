@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'rest_framework', #REST API
     'rest_framework.authtoken', #REST API token auth
     'dadjokes', #Assignment 9
+    'project', #Final Project
 ]
 
 REST_FRAMEWORK = {

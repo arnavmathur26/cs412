@@ -1,0 +1,24 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/show_all_ingredients.html
+ show_all_ingredients.html extends base.html and displays every Ingredient in a
+ grid, grouped loosely by category, with its name, category, and default unit. -->
+{% block content %}
+<h2>All Ingredients</h2>
+
+<div class="ingredient-grid">
+    {% for ingredient in ingredients %}
+    <div class="ingredient-card">
+        <a href="{% url 'show_ingredient' ingredient.pk %}">
+            <h3>{{ ingredient.name }}</h3>
+        </a>
+        <p class="recipe-meta">{{ ingredient.category }}</p>
+        <p class="recipe-meta">
+            Default unit: {{ ingredient.default_unit|default:"—" }}
+            {% if ingredient.is_staple %} &middot; staple{% endif %}
+        </p>
+    </div>
+    {% empty %}
+    <p>No ingredients yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

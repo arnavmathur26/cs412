@@ -1,0 +1,31 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/show_all_recipes.html
+ show_all_recipes.html extends base.html and displays every public Recipe in a
+ grid, showing each recipe's image (if any), title, and basic timing/servings info. -->
+{% block content %}
+<h2>All Recipes</h2>
+
+<div class="recipe-grid">
+    {% for recipe in recipes %}
+    <div class="recipe-card">
+        <a href="{% url 'show_recipe' recipe.pk %}">
+            {% if recipe.image %}
+            <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}">
+            {% endif %}
+            <h3>{{ recipe.title }}</h3>
+        </a>
+        <p class="recipe-meta">
+            {{ recipe.prep_time_minutes }} min prep + {{ recipe.cook_time_minutes }} min cook
+            &middot; serves {{ recipe.servings }}
+        </p>
+        {% if recipe.owner %}
+        <p class="recipe-meta">by {{ recipe.owner }}</p>
+        {% else %}
+        <p class="recipe-meta">Built-in recipe</p>
+        {% endif %}
+    </div>
+    {% empty %}
+    <p>No recipes yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

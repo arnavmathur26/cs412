@@ -1,0 +1,35 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/show_ingredient.html
+ show_ingredient.html extends base.html and displays a single Ingredient's
+ details along with the Recipes that use it. -->
+{% block content %}
+<h2>{{ ingredient.name }}</h2>
+
+<table class="recipe-table">
+    <tr>
+        <th>Category</th>
+        <td>{{ ingredient.category|default:"—" }}</td>
+    </tr>
+    <tr>
+        <th>Default unit</th>
+        <td>{{ ingredient.default_unit|default:"—" }}</td>
+    </tr>
+    <tr>
+        <th>Staple</th>
+        <td>{% if ingredient.is_staple %}Yes{% else %}No{% endif %}</td>
+    </tr>
+</table>
+
+<h3>Used in Recipes</h3>
+<ul>
+    {% for ri in recipe_ingredients %}
+    <li>
+        <a href="{% url 'show_recipe' ri.recipe.pk %}">{{ ri.recipe.title }}</a>
+        &mdash; {{ ri.quantity }} {{ ri.unit }}
+        {% if ri.is_optional %}<em>(optional)</em>{% endif %}
+    </li>
+    {% empty %}
+    <li>Not used in any recipe yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

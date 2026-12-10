@@ -26,6 +26,7 @@ urlpatterns = [
     path("mini_insta/", include("instagram.urls")),
     path("voter_analytics/", include("voter_analytics.urls")),
     path("dadjokes/", include("dadjokes.urls")),
+    path("project/", include("project.urls")),
 ]
 
 if settings.DEBUG:

@@ -1,0 +1,66 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/show_recipe.html
+ show_recipe.html extends base.html and displays a single Recipe: its image,
+ description, ingredient list, instructions, and any ratings/reviews left on it. -->
+{% block content %}
+<div class="recipe-detail">
+    {% if recipe.image %}
+    <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}">
+    {% endif %}
+
+    <h2>{{ recipe.title }}</h2>
+    <p>{{ recipe.description }}</p>
+
+    <table class="recipe-table">
+        <tr>
+            <th>Owner</th>
+            <td>{% if recipe.owner %}{{ recipe.owner }}{% else %}Built-in recipe{% endif %}</td>
+        </tr>
+        <tr>
+            <th>Prep time</th>
+            <td>{{ recipe.prep_time_minutes }} minutes</td>
+        </tr>
+        <tr>
+            <th>Cook time</th>
+            <td>{{ recipe.cook_time_minutes }} minutes</td>
+        </tr>
+        <tr>
+            <th>Servings</th>
+            <td>{{ recipe.servings }}</td>
+        </tr>
+        <tr>
+            <th>Average rating</th>
+            <td>
+                {% with avg=recipe.get_average_score %}
+                {% if avg %}{{ avg|floatformat:1 }} / 5{% else %}No ratings yet{% endif %}
+                {% endwith %}
+            </td>
+        </tr>
+    </table>
+
+    <h3>Ingredients</h3>
+    <ul>
+        {% for ri in recipe.get_ingredients %}
+        <li>
+            {{ ri.quantity }} {{ ri.unit }} {{ ri.ingredient.name }}
+            {% if ri.is_optional %}<em>(optional)</em>{% endif %}
+        </li>
+        {% empty %}
+        <li>No ingredients listed.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Instructions</h3>
+    <p>{{ recipe.instructions|linebreaks }}</p>
+
+    <h3>Ratings &amp; Reviews</h3>
+    {% for rating in recipe.get_ratings %}
+    <div class="rating">
+        <strong>{{ rating.user }}</strong> &mdash; {{ rating.score }}/5
+        <p>{{ rating.review }}</p>
+    </div>
+    {% empty %}
+    <p>No ratings yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
