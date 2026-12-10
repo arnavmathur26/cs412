@@ -1,0 +1,16 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/recipe_form.html
+ recipe_form.html extends base.html and renders the create/update form for a
+ Recipe. When creating (no object yet), it also includes a multi-select of
+ which Ingredients the recipe needs; quantities for those are entered on the
+ next page (recipe_ingredients_form.html). -->
+{% block content %}
+<h2>{% if object %}Edit Recipe{% else %}New Recipe{% endif %}</h2>
+
+<form method="post" class="model-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">{% if object %}Save Changes{% else %}Next: Quantities{% endif %}</button>
+    {% if object %}<a class="btn" href="{% url 'show_recipe' object.pk %}">Cancel</a>{% endif %}
+</form>
+{% endblock %}

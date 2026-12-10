@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 # Register your models here.
-from .models import User, Ingredient, PantryItem, Recipe, RecipeIngredient, Rating
+from .models import User, Ingredient, PantryItem, Recipe, RecipeIngredient, Rating, MealPlanEntry
 
 
 @admin.register(User)
@@ -32,3 +32,8 @@ class RecipeIngredientAdmin(admin.ModelAdmin):
 @admin.register(Rating)
 class RatingAdmin(admin.ModelAdmin):
     list_display = ('recipe', 'user', 'score', 'date_rated')
+
+
+@admin.register(MealPlanEntry)
+class MealPlanEntryAdmin(admin.ModelAdmin):
+    list_display = ('user', 'day_of_week', 'meal_type', 'recipe')

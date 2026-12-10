@@ -1,0 +1,14 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/add_pantry_item.html
+ add_pantry_item.html extends base.html and renders the custom add_pantry_item form,
+ which lets a User pick an existing Ingredient or name a brand-new one. -->
+{% block content %}
+<h2>Add Pantry Item</h2>
+
+<form method="post" class="model-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Add to Pantry</button>
+    <a class="btn" href="{% url 'pantry_list' %}">Cancel</a>
+</form>
+{% endblock %}

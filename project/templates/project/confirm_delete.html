@@ -1,0 +1,15 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/confirm_delete.html
+ confirm_delete.html extends base.html and is the shared delete-confirmation page
+ for every model's DeleteView; it names what will be deleted via object_label. -->
+{% block content %}
+<h2>Delete {{ object_label|default:object }}?</h2>
+
+<p>This cannot be undone.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, delete it</button>
+    <a class="btn" href="{{ cancel_url }}">Cancel</a>
+</form>
+{% endblock %}

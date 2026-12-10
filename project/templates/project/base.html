@@ -7,15 +7,25 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
-        <title>Pantry &amp; Recipes</title>
+        <title>PantryMate</title>
         <link rel="stylesheet" href="{% static 'project.css' %}">
     </head>
     <body>
         <header>
-            <h1>Pantry &amp; Recipes</h1>
+            <h1>PantryMate</h1>
             <nav>
+                {% if request.session.project_user_id %}
                 <a href="{% url 'show_all_recipes' %}">Recipes</a>
-                <a href="{% url 'show_all_ingredients' %}">Ingredients</a>
+                <a href="{% url 'pantry_list' %}">Pantry</a>
+                <a href="{% url 'show_meal_plan' %}">Meal Plan</a>
+                <a href="{% url 'grocery_list' %}">Grocery List</a>
+                <a href="{% url 'can_cook_report' %}">Can Cook</a>
+                <a href="{% url 'edit_profile' %}">My Account</a>
+                <a href="{% url 'logout' %}">Log Out</a>
+                {% else %}
+                <a href="{% url 'login' %}">Log In</a>
+                <a href="{% url 'signup' %}">Sign Up</a>
+                {% endif %}
             </nav>
         </header>
 
@@ -25,7 +35,7 @@
         </main>
 
         <footer>
-            <p>Pantry &amp; Recipes &mdash; CS412 by Arnav Mathur</p>
+            <p>PantryMate &mdash; CS412 by Arnav Mathur</p>
             <p><a href="{% url 'show_all_recipes' %}">All Recipes</a> |
                <a href="{% url 'show_all_ingredients' %}">All Ingredients</a></p>
         </footer>

@@ -1,0 +1,14 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/profile_form.html
+ profile_form.html extends base.html and renders the form to edit your own
+ profile (name and email; password changes aren't handled here). -->
+{% block content %}
+<h2>Edit My Profile</h2>
+
+<form method="post" class="model-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Save Changes</button>
+    <a class="btn" href="{% url 'show_all_recipes' %}">Cancel</a>
+</form>
+{% endblock %}

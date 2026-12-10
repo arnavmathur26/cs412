@@ -5,6 +5,11 @@
 {% block content %}
 <h2>{{ ingredient.name }}</h2>
 
+<p class="actions">
+    <a class="btn" href="{% url 'update_ingredient' ingredient.pk %}">Edit Ingredient</a>
+    <a class="btn btn-danger" href="{% url 'delete_ingredient' ingredient.pk %}">Delete Ingredient</a>
+</p>
+
 <table class="recipe-table">
     <tr>
         <th>Category</th>

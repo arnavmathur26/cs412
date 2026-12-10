@@ -1,0 +1,14 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/recipeingredient_form.html
+ recipeingredient_form.html extends base.html and renders the form that attaches
+ an Ingredient (with quantity/unit) to a Recipe. -->
+{% block content %}
+<h2>Add Ingredient to {{ recipe.title }}</h2>
+
+<form method="post" class="model-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Add Ingredient</button>
+    <a class="btn" href="{% url 'show_recipe' recipe.pk %}">Cancel</a>
+</form>
+{% endblock %}

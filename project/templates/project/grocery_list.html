@@ -1,0 +1,40 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/grocery_list.html
+ grocery_list.html extends base.html and is the grocery-store report: ingredients
+ needed for the current User's planned week, split into what they still need to
+ buy and what their pantry already covers. -->
+{% block content %}
+<h2>Your Grocery List</h2>
+<p class="recipe-meta">Based on <a href="{% url 'show_meal_plan' %}">this week's meal plan</a>.</p>
+
+<h3 class="match-heading match-no">Need to Buy</h3>
+<table class="recipe-table">
+    <tr><th>Ingredient</th><th>Need</th><th>Have</th><th>Buy</th><th>For</th></tr>
+    {% for entry in need_to_buy %}
+    <tr>
+        <td>{{ entry.ingredient.name }}</td>
+        <td>{{ entry.needed }} {{ entry.unit }}</td>
+        <td>{{ entry.have }} {{ entry.unit }}</td>
+        <td class="badge badge-no">{{ entry.shortfall|floatformat:2 }} {{ entry.unit }}</td>
+        <td class="recipe-meta">{{ entry.recipes|join:", " }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">Nothing to buy — plan some meals first, or you already have it all!</td></tr>
+    {% endfor %}
+</table>
+
+<h3 class="match-heading match-yes">Already Have Enough</h3>
+<table class="recipe-table">
+    <tr><th>Ingredient</th><th>Need</th><th>Have</th><th>For</th></tr>
+    {% for entry in have_enough %}
+    <tr>
+        <td>{{ entry.ingredient.name }}</td>
+        <td>{{ entry.needed }} {{ entry.unit }}</td>
+        <td>{{ entry.have }} {{ entry.unit }}</td>
+        <td class="recipe-meta">{{ entry.recipes|join:", " }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">Nothing fully covered yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -11,6 +11,13 @@
     <h2>{{ recipe.title }}</h2>
     <p>{{ recipe.description }}</p>
 
+    {% if recipe.owner %}
+    <p class="actions">
+        <a class="btn" href="{% url 'update_recipe' recipe.pk %}">Edit Recipe</a>
+        <a class="btn btn-danger" href="{% url 'delete_recipe' recipe.pk %}">Delete Recipe</a>
+    </p>
+    {% endif %}
+
     <table class="recipe-table">
         <tr>
             <th>Owner</th>
@@ -28,14 +35,6 @@
             <th>Servings</th>
             <td>{{ recipe.servings }}</td>
         </tr>
-        <tr>
-            <th>Average rating</th>
-            <td>
-                {% with avg=recipe.get_average_score %}
-                {% if avg %}{{ avg|floatformat:1 }} / 5{% else %}No ratings yet{% endif %}
-                {% endwith %}
-            </td>
-        </tr>
     </table>
 
     <h3>Ingredients</h3>
@@ -44,23 +43,34 @@
         <li>
             {{ ri.quantity }} {{ ri.unit }} {{ ri.ingredient.name }}
             {% if ri.is_optional %}<em>(optional)</em>{% endif %}
+            {% if recipe.owner %}&middot; <a href="{% url 'delete_recipe_ingredient' ri.pk %}">remove</a>{% endif %}
         </li>
         {% empty %}
         <li>No ingredients listed.</li>
         {% endfor %}
     </ul>
+    {% if recipe.owner %}
+    <p><a class="btn" href="{% url 'add_recipe_ingredient' recipe.pk %}">+ Add Ingredient</a></p>
+    {% endif %}
 
     <h3>Instructions</h3>
     <p>{{ recipe.instructions|linebreaks }}</p>
 
-    <h3>Ratings &amp; Reviews</h3>
-    {% for rating in recipe.get_ratings %}
+    {% if recipe.owner %}
+    <h3>Your Rating</h3>
+    {% for rating in ratings %}
     <div class="rating">
-        <strong>{{ rating.user }}</strong> &mdash; {{ rating.score }}/5
+        {{ rating.score }}/5
         <p>{{ rating.review }}</p>
+        <p class="recipe-meta">
+            <a href="{% url 'update_rating' rating.pk %}">edit</a> &middot;
+            <a href="{% url 'delete_rating' rating.pk %}">delete</a>
+        </p>
     </div>
     {% empty %}
-    <p>No ratings yet.</p>
+    <p>You haven't rated this recipe yet.</p>
     {% endfor %}
+    <p><a class="btn" href="{% url 'add_rating' recipe.pk %}">+ Rate this Recipe</a></p>
+    {% endif %}
 </div>
 {% endblock %}

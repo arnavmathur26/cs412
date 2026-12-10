@@ -1,0 +1,13 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/ingredient_form.html
+ ingredient_form.html extends base.html and renders the create/update form for an Ingredient. -->
+{% block content %}
+<h2>{% if object %}Edit Ingredient{% else %}New Ingredient{% endif %}</h2>
+
+<form method="post" class="model-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">{% if object %}Save Changes{% else %}Create Ingredient{% endif %}</button>
+    {% if object %}<a class="btn" href="{% url 'show_ingredient' object.pk %}">Cancel</a>{% endif %}
+</form>
+{% endblock %}

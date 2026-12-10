@@ -1,0 +1,14 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/add_rating.html
+ add_rating.html extends base.html and renders the custom add_rating form for
+ rating one of your own Recipes (one rating per User per Recipe). -->
+{% block content %}
+<h2>Rate {{ recipe.title }}</h2>
+
+<form method="post" class="model-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Submit Rating</button>
+    <a class="btn" href="{% url 'show_recipe' recipe.pk %}">Cancel</a>
+</form>
+{% endblock %}

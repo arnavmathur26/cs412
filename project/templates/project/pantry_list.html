@@ -1,0 +1,25 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/pantry_list.html
+ pantry_list.html extends base.html and shows the current User's pantry:
+ add items, or edit/remove existing ones. -->
+{% block content %}
+<h2>Your Pantry</h2>
+
+<table class="recipe-table">
+    <tr><th>Ingredient</th><th>Quantity</th><th>Expires</th><th></th></tr>
+    {% for item in pantry_items %}
+    <tr>
+        <td><a href="{% url 'show_ingredient' item.ingredient.pk %}">{{ item.ingredient.name }}</a></td>
+        <td>{{ item.quantity }} {{ item.unit }}</td>
+        <td>{{ item.expiration_date|default:"—" }}</td>
+        <td>
+            <a href="{% url 'update_pantry_item' item.pk %}">edit</a> &middot;
+            <a href="{% url 'delete_pantry_item' item.pk %}">remove</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">Pantry is empty.</td></tr>
+    {% endfor %}
+</table>
+<p><a class="btn" href="{% url 'add_pantry_item' %}">+ Add Pantry Item</a></p>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/pantryitem_form.html
+ pantryitem_form.html extends base.html and renders the update form for a PantryItem. -->
+{% block content %}
+<h2>Edit Pantry Item</h2>
+
+<form method="post" class="model-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Save Changes</button>
+    <a class="btn" href="{% url 'pantry_list' %}">Cancel</a>
+</form>
+{% endblock %}

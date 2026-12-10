@@ -1,0 +1,21 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/top_rated_recipes.html
+ top_rated_recipes.html extends base.html and is a report ranking Recipes by
+ their average rating (computed via Avg/Count aggregation, not a simple FK link). -->
+{% block content %}
+<h2>Top Rated Recipes</h2>
+
+<table class="recipe-table">
+    <tr><th>#</th><th>Recipe</th><th>Average Score</th><th># Ratings</th></tr>
+    {% for recipe in recipes %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td><a href="{% url 'show_recipe' recipe.pk %}">{{ recipe.title }}</a></td>
+        <td>{{ recipe.avg_score|floatformat:1 }} / 5</td>
+        <td>{{ recipe.rating_count }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No rated recipes yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

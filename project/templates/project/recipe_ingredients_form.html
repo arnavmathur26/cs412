@@ -1,0 +1,44 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/recipe_ingredients_form.html
+ recipe_ingredients_form.html extends base.html and is step two of creating a
+ Recipe: enter how much of each Ingredient picked on the previous page is
+ needed. The recipe's own fields and the chosen Ingredients travel forward as
+ hidden inputs so nothing already entered is lost. -->
+{% block content %}
+<h2>How Much of Each Ingredient?</h2>
+
+<form method="post" class="model-form">
+    {% csrf_token %}
+    <input type="hidden" name="stage" value="ingredients">
+    <input type="hidden" name="title" value="{{ form.title.value|default_if_none:'' }}">
+    <input type="hidden" name="description" value="{{ form.description.value|default_if_none:'' }}">
+    <input type="hidden" name="instructions" value="{{ form.instructions.value|default_if_none:'' }}">
+    <input type="hidden" name="prep_time_minutes" value="{{ form.prep_time_minutes.value|default_if_none:'' }}">
+    <input type="hidden" name="cook_time_minutes" value="{{ form.cook_time_minutes.value|default_if_none:'' }}">
+    <input type="hidden" name="servings" value="{{ form.servings.value|default_if_none:'' }}">
+    <input type="hidden" name="is_public" value="{% if form.is_public.value %}True{% else %}False{% endif %}">
+    {% for row in rows %}
+    <input type="hidden" name="ingredients" value="{{ row.ingredient.pk }}">
+    {% endfor %}
+
+    <table class="recipe-table">
+        <tr><th>Ingredient</th><th>Quantity</th><th>Unit</th><th>Optional</th></tr>
+        {% for row in rows %}
+        <tr>
+            <td>{{ row.ingredient.name }}</td>
+            <td>
+                <input type="number" step="any" name="quantity_{{ row.ingredient.pk }}" value="{{ row.quantity }}">
+                {% if row.error %}<br><span class="field-error">{{ row.error }}</span>{% endif %}
+            </td>
+            <td><input type="text" name="unit_{{ row.ingredient.pk }}" value="{{ row.unit }}"></td>
+            <td><input type="checkbox" name="optional_{{ row.ingredient.pk }}" {% if row.is_optional %}checked{% endif %}></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No ingredients picked &mdash; the recipe will start with none.</td></tr>
+        {% endfor %}
+    </table>
+
+    <button type="submit" class="btn">Create Recipe</button>
+    <a class="btn" href="{% url 'create_recipe' %}">Back</a>
+</form>
+{% endblock %}

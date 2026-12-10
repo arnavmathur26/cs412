@@ -1,0 +1,13 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/rating_form.html
+ rating_form.html extends base.html and renders the update form for a Rating's score/review. -->
+{% block content %}
+<h2>Edit Rating of {{ object.recipe.title }}</h2>
+
+<form method="post" class="model-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Save Changes</button>
+    <a class="btn" href="{% url 'show_recipe' object.recipe.pk %}">Cancel</a>
+</form>
+{% endblock %}

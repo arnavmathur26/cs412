@@ -5,6 +5,8 @@
 {% block content %}
 <h2>All Ingredients</h2>
 
+<p><a class="btn" href="{% url 'create_ingredient' %}">+ New Ingredient</a></p>
+
 <div class="ingredient-grid">
     {% for ingredient in ingredients %}
     <div class="ingredient-card">

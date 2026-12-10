@@ -1,0 +1,34 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/can_cook_report.html
+ can_cook_report.html extends base.html and is a report splitting the current
+ User's Recipes into "can cook now" vs "missing ingredients", based on comparing
+ their pantry against each Recipe's required (non-optional) ingredients. -->
+{% block content %}
+<h2>What Can You Cook?</h2>
+
+<h3 class="match-heading match-yes">Ready to cook</h3>
+<div class="recipe-grid">
+    {% for recipe in can_cook %}
+    <div class="recipe-card">
+        <a href="{% url 'show_recipe' recipe.pk %}"><h3>{{ recipe.title }}</h3></a>
+        <p class="recipe-meta badge badge-yes">You have everything you need</p>
+    </div>
+    {% empty %}
+    <p>Nothing you can fully cook with the current pantry yet.</p>
+    {% endfor %}
+</div>
+
+<h3 class="match-heading match-no">Missing a few ingredients</h3>
+<div class="recipe-grid">
+    {% for entry in missing_some %}
+    <div class="recipe-card">
+        <a href="{% url 'show_recipe' entry.recipe.pk %}"><h3>{{ entry.recipe.title }}</h3></a>
+        <p class="recipe-meta badge badge-no">Missing:
+            {% for ri in entry.missing %}{{ ri.ingredient.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        </p>
+    </div>
+    {% empty %}
+    <p>Nothing else to report.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'project/base.html' %}
+<!--project/templates/project/signup_form.html
+ signup_form.html extends base.html and renders the account-creation form;
+ submitting it creates the User and logs them straight in. -->
+{% block content %}
+<h2>Sign Up</h2>
+
+<form method="post" class="model-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Create Account</button>
+</form>
+<p class="recipe-meta">Already have an account? <a href="{% url 'login' %}">Log in</a>.</p>
+{% endblock %}
